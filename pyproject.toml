@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "persian-sentiment-v2"
+version = "2.0.0"
+description = "Persian sentiment classification: zero-dependency Naive Bayes baseline + the v1 BiLSTM architecture as an importable module"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mohammad Abbasi" }]
+keywords = ["persian-nlp", "sentiment-analysis", "bilstm", "naive-bayes", "farsi"]
+
+[tool.setuptools]
+packages = ["persian_sentiment"]

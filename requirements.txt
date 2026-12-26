@@ -1,0 +1,2 @@
+# Core baseline (train.py / predict.py): Python 3.10+ standard library only.
+# Nothing to install. For the optional BiLSTM path see requirements-bilstm.txt.
