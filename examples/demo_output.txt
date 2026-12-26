@@ -1,0 +1,27 @@
+$ python3 train.py --csv examples/sample_reviews.csv --out model.json --eval
+loaded 264 rows from examples/sample_reviews.csv (positive=132, negative=132, skipped=0)
+
+held-out split: train=198 test=66 (seed=42)
+accuracy   0.8636  (n=66)
+macro F1   0.8636
+
+label      precision  recall      f1  support
+negative      0.8529  0.8788  0.8657       33
+positive      0.8750  0.8485  0.8615       33
+
+confusion (rows = true, cols = predicted):
+            negative  positive
+negative          29         4
+positive           5        28
+
+model trained on all 264 rows -> model.json
+vocabulary: 731 features (tokens + bigrams)
+top positive features: دوباره, بقیه پیشنهادش, می‌کنم, می‌خرم, پیشنهادش, خوبه, پیشنهادش می‌کنم, بقیه
+top negative features: پشیمونم, اینجا, رفت, هیچ‌کس NEG_پیشنهادش, NEG_پیشنهادش, نمی‌خرم, نمی‌کنم, اینجا نمی‌خرم
+
+$ python3 predict.py --model model.json "این گوشی فوق‌العاده است و خیلی راضی‌ام"
+positive  (positive=0.99, negative=0.01)  این گوشی فوق‌العاده است و خیلی راضی‌ام
+$ python3 predict.py --model model.json "کیفیتش خوب نیست و از خریدم پشیمونم"
+negative  (positive=0.02, negative=0.98)  کیفیتش خوب نیست و از خریدم پشیمونم
+$ python3 predict.py --model model.json --json "ارسال سریع بود و بسته‌بندی تمیز رسید"
+{"text": "ارسال سریع بود و بسته‌بندی تمیز رسید", "label": "positive", "probabilities": {"negative": 0.0432, "positive": 0.9568}}
